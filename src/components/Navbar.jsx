@@ -18,8 +18,8 @@ const Navbar = () => {
   const navItems = [
     { name: 'Beranda', href: '#home' },
     { name: 'Tentang', href: '#about' },
-    { name: 'Pengalaman', href: '#experience' },
     { name: 'Pendidikan', href: '#education' },
+    { name: 'Pengalaman', href: '#experience' },
     { name: 'Sertifikasi', href: '#certifications' },
     { name: 'Kejuaraan', href: '#championships' },
     { name: 'Proyek', href: '#projects' },
