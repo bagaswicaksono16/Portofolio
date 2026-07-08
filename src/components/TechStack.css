@@ -1,0 +1,135 @@
+/* ============================================
+   TECH STACK SECTION — Scroll Velocity Marquee
+   ============================================ */
+
+.tech-stack-section {
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.tech-velocity-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.tech-velocity-scroller-container {
+  overflow: hidden;
+  display: flex;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 1rem 0;
+}
+
+/* Gradients for fading edges (infinite look) */
+.tech-velocity-scroller-container::before,
+.tech-velocity-scroller-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tech-velocity-scroller-container::before {
+  left: 0;
+  background: linear-gradient(to right, #0a0a0f, transparent);
+}
+
+.tech-velocity-scroller-container::after {
+  right: 0;
+  background: linear-gradient(to left, #0a0a0f, transparent);
+}
+
+.tech-velocity-scroller {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  flex-wrap: nowrap;
+}
+
+/* Tech card styling */
+.tech-item-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(20, 20, 35, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 0.9rem 1.8rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Icons styling */
+.tech-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transition: transform 0.3s ease;
+}
+
+.tech-item-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tech-item-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  letter-spacing: 0.5px;
+}
+
+/* Card hover glow states */
+.tech-item-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+  background: rgba(25, 25, 45, 0.85);
+}
+
+.tech-item-card:hover .tech-item-icon {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .tech-stack-section {
+    padding: 4rem 0;
+  }
+  
+  .tech-item-card {
+    padding: 0.8rem 1.5rem;
+    gap: 0.9rem;
+  }
+  
+  .tech-item-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .tech-item-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .tech-item-name {
+    font-size: 1rem;
+  }
+}

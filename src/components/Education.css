@@ -1,0 +1,232 @@
+/* ============================================
+   EDUCATION SECTION — Vertical Timeline
+   ============================================ */
+
+.edu-timeline {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Center vertical line */
+.edu-timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 180, 216, 0.6) 10%,
+    rgba(0, 180, 216, 0.6) 90%,
+    transparent
+  );
+}
+
+/* Each timeline entry */
+.edu-timeline-item {
+  position: relative;
+  width: 45%;
+  margin-bottom: 3rem;
+}
+
+.edu-timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+
+.edu-timeline-item.right {
+  left: 55%;
+  text-align: left;
+}
+
+/* Glowing dot on the center line */
+.edu-timeline-dot {
+  position: absolute;
+  top: 1.2rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  border: 3px solid rgba(0, 180, 216, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 0 18px rgba(0, 180, 216, 0.5), 0 0 40px rgba(0, 180, 216, 0.15);
+  z-index: 2;
+  animation: dotPulse 2.5s ease-in-out infinite;
+}
+
+.edu-timeline-item.left .edu-timeline-dot {
+  right: -19%;
+}
+
+.edu-timeline-item.right .edu-timeline-dot {
+  left: -19%;
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(0, 180, 216, 0.5), 0 0 36px rgba(0, 180, 216, 0.1); }
+  50%       { box-shadow: 0 0 22px rgba(0, 180, 216, 0.8), 0 0 55px rgba(0, 180, 216, 0.25); }
+}
+
+/* Connector line from card to dot */
+.edu-timeline-item.left .edu-timeline-card::after {
+  content: '';
+  position: absolute;
+  top: 1.85rem;
+  right: -8%;
+  width: 8%;
+  height: 2px;
+  background: linear-gradient(to left, rgba(0, 180, 216, 0.6), transparent);
+}
+
+.edu-timeline-item.right .edu-timeline-card::after {
+  content: '';
+  position: absolute;
+  top: 1.85rem;
+  left: -8%;
+  width: 8%;
+  height: 2px;
+  background: linear-gradient(to right, rgba(0, 180, 216, 0.6), transparent);
+}
+
+/* Card */
+.edu-timeline-card {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 180, 216, 0.2);
+  background: rgba(15, 15, 28, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 1.5rem 1.6rem;
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+.edu-timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0077b6, #00b4d8, #90e0ef);
+  opacity: 0.7;
+}
+
+.edu-timeline-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 180, 216, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 180, 216, 0.12);
+}
+
+/* Card header row */
+.edu-timeline-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.edu-timeline-item.left .edu-timeline-card-header {
+  flex-direction: row-reverse;
+}
+
+/* Icon */
+.edu-timeline-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 16px rgba(0, 180, 216, 0.3);
+  flex-shrink: 0;
+}
+
+/* Period badge */
+.edu-period-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e0f7fa;
+  background: rgba(0, 180, 216, 0.15);
+  border: 1px solid rgba(0, 180, 216, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Text */
+.edu-institution {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  margin-bottom: 0.4rem;
+  line-height: 1.35;
+}
+
+.edu-degree {
+  font-size: 0.83rem;
+  color: #6fcfe3;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edu-timeline-item.left .edu-degree {
+  justify-content: flex-end;
+}
+
+.edu-degree::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00b4d8;
+  flex-shrink: 0;
+}
+
+/* ── Responsive: stack to single column ── */
+@media (max-width: 640px) {
+  .edu-timeline-line {
+    left: 18px;
+  }
+
+  .edu-timeline-item,
+  .edu-timeline-item.left,
+  .edu-timeline-item.right {
+    width: 100%;
+    left: 0;
+    text-align: left;
+    padding-left: 58px;
+  }
+
+  .edu-timeline-item.left .edu-timeline-dot,
+  .edu-timeline-item.right .edu-timeline-dot {
+    left: 0;
+    right: auto;
+  }
+
+  .edu-timeline-item.left .edu-timeline-card::after,
+  .edu-timeline-item.right .edu-timeline-card::after {
+    display: none;
+  }
+
+  .edu-timeline-item.left .edu-timeline-card-header {
+    flex-direction: row;
+  }
+
+  .edu-timeline-item.left .edu-degree {
+    justify-content: flex-start;
+  }
+}
