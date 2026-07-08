@@ -64,13 +64,13 @@ const Footer = () => {
             Berkomitmen untuk memberikan solusi digital yang inovatif, efektif, dan berpusat pada pengguna.
           </p>
           <div className="footer-socials">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Github">
+            <a href="https://github.com/bagaswicaksono16" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Github">
               <GithubIcon size={20} />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/bagas-wicaksono-359090326/" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="LinkedIn">
               <LinkedinIcon size={20} />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Instagram">
+            <a href="https://www.instagram.com/_bagaswicaksono_/" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Instagram">
               <InstagramIcon size={20} />
             </a>
           </div>
